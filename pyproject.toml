@@ -1,7 +1,95 @@
 [project]
 name = "ligtra"
 version = "0.1.0"
-description = "Add your description here"
+description = "Lightweight Trace Analyzer"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
+
+scripts = { ligtra = "ligtra.__main__:main" }
+
+[dependency-groups]
+dev = [
+    "isort>=5.13.2",
+    "flake8>=5.0.4",
+    "black>=24.8.0",
+    "mypy>=1.13.0",
+    "flake8-pyproject>=1.2.3",
+]
+
+
+[tool.isort]
+profile = "black"
+line_length = 79
+sections="FUTURE,STDLIB,THIRDPARTY,FIRSTPARTY,LOCALFOLDER"
+import_heading_future="Future"
+import_heading_stdlib="Standard Library"
+import_heading_thirdparty="Third party libraries"
+import_heading_firstparty="ligtra"
+import_heading_localfolder="Local"
+known_aims="ligtra"
+extend_skip=["dev",".venv",".uv_venv","dist","build",".worktrees"]
+
+
+[tool.black]
+line-length = 120
+target-version = ['py312']
+include = '\.pyi?$'
+exclude = '''
+(
+  /(
+      __pycache__
+    | \.eggs         # exclude a few common directories in the
+    | \.git          # root of the project
+    | \.hg
+    | \.mypy_cache
+    | \.pdm-build
+    | \.pytype
+    | \.tox
+    | \.venv
+    | \.worktrees
+    | _build
+    | buck-out
+    | build
+    | dist
+  )/
+)
+'''
+
+
+[tool.flake8]
+extend-ignore = ['E203','E501']
+exclude = [
+    '.git',
+    '__pycache__',
+    '.eggs',
+    '.hg',
+    '.mypy_cache',
+    '.pdm-build',
+    '.pytype',
+    '.tox',
+    '.venv',
+    '.worktrees',
+    'build',
+    'dist',
+    'greengrass-build',
+    'zip-build',
+    'dev'
+]
+
+
+[tool.mypy]
+follow_imports = "silent"
+strict_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_any_generics = true
+check_untyped_defs = true
+no_implicit_reexport = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+exclude = "(\\.venv/)|(dev/)|(.*-build)|(extra/)|(__pycache__/)|(.mypy_cache/)|(.pytype/)|(dist/)|(build/)|(.worktrees/)"
+
+
+[tool.mypy-tests]
+ignore_errors = true
