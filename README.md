@@ -1,0 +1,2 @@
+# ligtra
+Lightweight Trace Analizer
