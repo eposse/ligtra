@@ -30,7 +30,6 @@ import_heading_stdlib="Standard Library"
 import_heading_thirdparty="Third party libraries"
 import_heading_firstparty="ligtra"
 import_heading_localfolder="Local"
-known_aims="ligtra"
 extend_skip=["dev",".venv",".uv_venv","dist","build",".worktrees"]
 
 
